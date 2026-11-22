@@ -110,7 +110,7 @@
                                 <td class="p-2"><img src="{{ $pustaka->cover ?? asset('assets/img/avatars/book.svg') }}"
                                         style="max-width:160px; max-height:98px;" alt="Cover"></td>
                                 <td>{{ Str::limit($pustaka->title, 40) }}</td>
-                                <td>{{ $pustaka->collection->name }}</td>
+                                <td>{{ $pustaka->koleksi?->name ?? '-' }}</td>
                                 <td>{{ $pustaka->created_at ? $pustaka->created_at->locale('id')->translatedFormat('d F Y') : '-' }}
                                 </td>
                                 <td>{{ $pustaka->views_count ?? 0 }}</td>
