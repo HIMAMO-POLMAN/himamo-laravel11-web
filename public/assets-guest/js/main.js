@@ -281,9 +281,10 @@ $(document).ready(function () {
             nav_aepustaka?.classList.add('active');
             nav_aeinformasi?.classList.remove('active');
 
+        // SECTION HISTORY
         } else if (
             scroll > (home_value + aeinformasi_value + aepustaka_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value)
+            scroll < (home_value + aeinformasi_value + aepustaka_value + history_value)
         ) {
 
             nav_history?.classList.remove('active');
@@ -294,19 +295,19 @@ $(document).ready(function () {
             nav_aepustaka?.classList.remove('active');
             nav_aeinformasi?.classList.remove('active');
 
+        // SECTION ABOUT
         } else if (
-            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value)
+            scroll > (home_value + aeinformasi_value + aepustaka_value + history_value) &&
+            scroll < (home_value + aeinformasi_value + aepustaka_value + history_value + about_value)
         ) {
 
-            nav_history?.classList.add('active');
             nav_about?.classList.remove('active');
+            nav_history?.classList.add('active');
             nav_home?.classList.remove('active');
             nav_divisi?.classList.remove('active');
             nav_leader?.classList.remove('active');
             nav_aepustaka?.classList.remove('active');
             nav_aeinformasi?.classList.remove('active');
-
         } else if (
             scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value) &&
             scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value)

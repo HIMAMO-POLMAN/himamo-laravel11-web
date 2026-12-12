@@ -56,14 +56,14 @@
                 </a>
 
                 {{-- 4. About --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#about' : url('/#about') }}"
+                <a href="{{ Route::currentRouteNamed('home') ? '#history' : url('/#history') }}"
                     class="nav_link">
                     <i class='bx bx-info-circle nav_icon'></i>
                     <span class="nav_name">About</span>
                 </a>
 
                 {{-- 5. History --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#history' : url('/#history') }}"
+                <a href="{{ Route::currentRouteNamed('home') ? '#about' : url('/#about') }}"
                     class="nav_link">
                     <i class='bx bx-time nav_icon'></i>
                     <span class="nav_name">History</span>
