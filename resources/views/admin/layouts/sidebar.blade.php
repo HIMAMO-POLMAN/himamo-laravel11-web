@@ -141,19 +141,6 @@
             </li>
         @endif
 
-        {{-- MENU ORGANISASI DARI MAIN --}}
-        @if (auth()->user()->role === 'admin')
-            <li class="menu-header small text-uppercase">
-                <span class="menu-header-text">Organisasi</span>
-            </li>
-
-            <li class="menu-item {{ Request::routeIs('ae-leader.index') ? 'active' : '' }}">
-                <a href="{{ route('ae-leader.index') }}" class="menu-link">
-                    <i class="menu-icon tf-icons bx bx-crown"></i>
-                    <div data-i18n="Ketua Himpunan">Ketua Himpunan</div>
-                </a>
-            </li>
-        @endif
 
         @if (auth()->user()->role === 'admin')
             <li class="menu-header small text-uppercase">

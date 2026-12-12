@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function (event) {
+﻿document.addEventListener("DOMContentLoaded", function (event) {
 
     const showNavbar = (toggleId, navId, bodyId, headerId) => {
         const toggle = document.getElementById(toggleId),
@@ -94,7 +94,8 @@ document.addEventListener("DOMContentLoaded", function (event) {
 });
 
 
-// ambil icon sidebar
+
+// AMBIL ICON SIDEBAR
 var nav_home = document.querySelector('.nav_list a:nth-child(1)');
 var nav_aeinformasi = document.querySelector('.nav_list a:nth-child(2)');
 var nav_aepustaka = document.querySelector('.nav_list a:nth-child(3)');
@@ -103,16 +104,22 @@ var nav_history = document.querySelector('.nav_list a:nth-child(5)');
 var nav_divisi = document.querySelector('.nav_list a:nth-child(6)');
 var nav_leader = document.querySelector('.nav_list a:nth-child(7)');
 
-// ambil height dari setiaps section
-var home_value = (document.querySelector('section#home .carousel').clientHeight) - 100;
-var about_value = document.querySelector('section#about .container').clientHeight;
-var history_value = document.querySelector('section#history .container').clientHeight;
-var division_value = document.querySelector('section#division .container').clientHeight;
-var leader_value = document.querySelector('section#leader .container').clientHeight;
-var aepustaka_value = document.querySelector('section#ae-pustaka .container').clientHeight;
-var aeinformasi_value = document.querySelector('section#ae-informasi .container').clientHeight;
+// AMBIL TINGGI SECTION DENGAN AMAN
+function getSectionHeight(selector) {
+    const section = document.querySelector(selector);
+    return section ? section.clientHeight : 0;
+}
 
+var home_value = getSectionHeight('section#home .carousel') - 100;
+var about_value = getSectionHeight('section#about .container');
+var history_value = getSectionHeight('section#history .container');
+var division_value = getSectionHeight('section#division .container');
+var leader_value = getSectionHeight('section#leader .container');
+var aepustaka_value = getSectionHeight('section#ae-pustaka .container');
+var aeinformasi_value = getSectionHeight('section#ae-informasi .container');
 
+// CEK APAKAH SEDANG BERADA DI HALAMAN HOME
+var isHomePage = !!document.querySelector('section#home .carousel');
 
 // TOMBOL KE ATAS
 mybutton = document.getElementById("myBtn");
@@ -213,91 +220,132 @@ $(document).ready(function () {
 
 
     // SCROLLING
+
+// SCROLLING
     $(window).scroll(function () {
         var scroll = $(window).scrollTop();
+
+        // Tombol kembali ke atas
         if (scroll > 20) {
-            mybutton.style.display = "block";
-            document.getElementById("header").classList.add('bg-light');
+            if (mybutton) {
+                mybutton.style.display = "block";
+            }
+
+            document.getElementById("header")?.classList.add('bg-light');
         } else {
-            mybutton.style.display = "none";
-            document.getElementById("header").classList.remove('bg-light');
-            nav_home.classList.add("active");
-            nav_about.classList.remove("active");
-            nav_history.classList.remove("active");
-            nav_divisi.classList.remove("active");
-            nav_leader.classList.remove("active");
-            nav_aepustaka.classList.remove('active');
-            nav_aeinformasi.classList.remove('active');
-        }
-        if (scroll > home_value && scroll < (home_value + aeinformasi_value)) {
-            nav_about.classList.remove('active');
-            nav_home.classList.remove('active');
-            nav_history.classList.remove('active');
-            nav_divisi.classList.remove('active');
-            nav_leader.classList.remove('active');
-            nav_aepustaka.classList.remove('active');
-            nav_aeinformasi.classList.add('active');
-        } else if (scroll > (home_value + aeinformasi_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value)) {
-            nav_history.classList.remove('active');
-            nav_about.classList.remove('active');
-            nav_home.classList.remove('active');
-            nav_divisi.classList.remove('active');
-            nav_leader.classList.remove('active');
-            nav_aepustaka.classList.add('active');
-            nav_aeinformasi.classList.remove('active');
-        } else if (scroll > (home_value + aeinformasi_value + aepustaka_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value )) {
-            nav_history.classList.remove('active');
-            nav_about.classList.add('active');
-            nav_home.classList.remove('active');
-            nav_divisi.classList.remove('active');
-            nav_leader.classList.remove('active');
+            if (mybutton) {
+                mybutton.style.display = "none";
+            }
 
-            nav_aepustaka.classList.remove('active');
-            nav_aeinformasi.classList.remove('active');
-        } else if (scroll > (home_value + aeinformasi_value + aepustaka_value + about_value ) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value)) {
-            nav_history.classList.add('active');
-            nav_about.classList.remove('active');
-            nav_home.classList.remove('active');
-            nav_divisi.classList.remove('active');
-            nav_leader.classList.remove('active');
-            nav_aepustaka.classList.remove('active');
-            nav_aeinformasi.classList.remove('active');
+            document.getElementById("header")?.classList.remove('bg-light');
         }
-    else if (scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value) &&
-        scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value)) {
-        nav_history.classList.remove('active');
-        nav_about.classList.remove('active');
-        nav_home.classList.remove('active');
-        nav_divisi.classList.add('active');
-        nav_leader.classList.remove('active');
 
-        nav_aepustaka.classList.remove('active');
-        nav_aeinformasi.classList.remove('active');
-    }
-    else if (scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value) &&
-        scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value + leader_value)) {
-        nav_history.classList.remove('active');
-        nav_about.classList.remove('active');
-        nav_home.classList.remove('active');
-        nav_divisi.classList.remove('active');
-        nav_leader.classList.add('active');
-        nav_aepustaka.classList.remove('active');
-        nav_aeinformasi.classList.remove('active');
-    }
-         else if (scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value + leader_value)) {
-            nav_history.classList.remove('active');
-            nav_about.classList.remove('active');
-            nav_home.classList.remove('active');
-            nav_divisi.classList.remove('active');
-            nav_leader.classList.remove('active');
-
-            nav_aepustaka.classList.remove('active');
-            nav_aeinformasi.classList.remove('active');
+        // Navigasi berdasarkan posisi section hanya berjalan di halaman Home
+        if (!isHomePage) {
+            return;
         }
-    })
+
+        // Kembali ke menu Home saat berada di bagian paling atas
+        if (scroll <= 20) {
+            nav_home?.classList.add("active");
+            nav_about?.classList.remove("active");
+            nav_history?.classList.remove("active");
+            nav_divisi?.classList.remove("active");
+            nav_leader?.classList.remove("active");
+            nav_aepustaka?.classList.remove("active");
+            nav_aeinformasi?.classList.remove("active");
+            return;
+        }
+
+        if (scroll > home_value &&
+            scroll < (home_value + aeinformasi_value)) {
+
+            nav_about?.classList.remove('active');
+            nav_home?.classList.remove('active');
+            nav_history?.classList.remove('active');
+            nav_divisi?.classList.remove('active');
+            nav_leader?.classList.remove('active');
+            nav_aepustaka?.classList.remove('active');
+            nav_aeinformasi?.classList.add('active');
+
+        } else if (
+            scroll > (home_value + aeinformasi_value) &&
+            scroll < (home_value + aeinformasi_value + aepustaka_value)
+        ) {
+
+            nav_history?.classList.remove('active');
+            nav_about?.classList.remove('active');
+            nav_home?.classList.remove('active');
+            nav_divisi?.classList.remove('active');
+            nav_leader?.classList.remove('active');
+            nav_aepustaka?.classList.add('active');
+            nav_aeinformasi?.classList.remove('active');
+
+        } else if (
+            scroll > (home_value + aeinformasi_value + aepustaka_value) &&
+            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value)
+        ) {
+
+            nav_history?.classList.remove('active');
+            nav_about?.classList.add('active');
+            nav_home?.classList.remove('active');
+            nav_divisi?.classList.remove('active');
+            nav_leader?.classList.remove('active');
+            nav_aepustaka?.classList.remove('active');
+            nav_aeinformasi?.classList.remove('active');
+
+        } else if (
+            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value) &&
+            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value)
+        ) {
+
+            nav_history?.classList.add('active');
+            nav_about?.classList.remove('active');
+            nav_home?.classList.remove('active');
+            nav_divisi?.classList.remove('active');
+            nav_leader?.classList.remove('active');
+            nav_aepustaka?.classList.remove('active');
+            nav_aeinformasi?.classList.remove('active');
+
+        } else if (
+            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value) &&
+            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value)
+        ) {
+
+            nav_history?.classList.remove('active');
+            nav_about?.classList.remove('active');
+            nav_home?.classList.remove('active');
+            nav_divisi?.classList.add('active');
+            nav_leader?.classList.remove('active');
+            nav_aepustaka?.classList.remove('active');
+            nav_aeinformasi?.classList.remove('active');
+
+        } else if (
+            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value) &&
+            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value + leader_value)
+        ) {
+
+            nav_history?.classList.remove('active');
+            nav_about?.classList.remove('active');
+            nav_home?.classList.remove('active');
+            nav_divisi?.classList.remove('active');
+            nav_leader?.classList.add('active');
+            nav_aepustaka?.classList.remove('active');
+            nav_aeinformasi?.classList.remove('active');
+
+        } else if (
+            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value + leader_value)
+        ) {
+
+            nav_history?.classList.remove('active');
+            nav_about?.classList.remove('active');
+            nav_home?.classList.remove('active');
+            nav_divisi?.classList.remove('active');
+            nav_leader?.classList.remove('active');
+            nav_aepustaka?.classList.remove('active');
+            nav_aeinformasi?.classList.remove('active');
+        }
+    });
 });
 
 // COUNTER UP FUNCTION
@@ -328,9 +376,13 @@ counters.forEach(counter => {
 var preloader = document.getElementById("loading");
 
 function load() {
-    setTimeout(function(){
-        document.getElementById("loading").style.display = 'none';
-    },1500);
+    const loading = document.getElementById("loading");
+
+    if (loading) {
+        setTimeout(function () {
+            loading.style.display = 'none';
+        }, 1500);
+    }
 }
 
 function animateFrom(elem, direction) {
