@@ -70,19 +70,18 @@
                 </a>
 
                 {{-- 6. Division --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#division' : url('/#division') }}"
+                <a href="{{ Route::currentRouteNamed('home') ? '#leader' : url('/#leader') }}"
                     class="nav_link">
                     <i class='bx bxs-network-chart nav_icon'></i>
                     <span class="nav_name">Division</span>
                 </a>
 
                 {{-- 7. Leadership --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#leader' : url('/#leader') }}"
+                <a href="{{ Route::currentRouteNamed('home') ? '#division' : url('/#division') }}"
                     class="nav_link">
                     <i class='bx bxs-user-account nav_icon'></i>
                     <span class="nav_name">Leadership</span>
                 </a>
-
                 {{-- 8. Kalender Kegiatan --}}
                 <a href="{{ Route::currentRouteNamed('home') ? '#kalender-kegiatan' : url('/#kalender-kegiatan') }}"
                     class="nav_link">
