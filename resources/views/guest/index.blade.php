@@ -264,61 +264,18 @@
                                 </div>
                             </div>
                         </a>
-                    </div>
-
-                    <div class="row pt-3 subject-list gs_reveal">
-                        <a href="prodi-d4-trsan" class="col-lg col-12 col-md-12 mt-2 " style="text-decoration: none;">
+                        <a href="prodi-d2-trmo" class="col-lg col-12 col-md-12 mt-2 " style="text-decoration: none;">
                             <div class=" text-center ">
                                 <div class="subject-box bg-light shadow-sm ">
-                                    <img src="{{ asset('assets-guest/img/trsan_subject.svg') }}" alt="Robotika"
+                                    <img src="{{ asset('assets-guest/img/trmo-d2_subject.svg') }}" alt="Robotika"
                                         class="subject-image" loading="lazy">
-                                    <p class="subject-name text-dark fw-bold">D4 - Teknologi Rekayasa <br>Sistem Aerial
-                                        Nirawak</p>
-                                </div>
-                            </div>
-                        </a>
-                        <a href="/prodi-s2t-siber-fisik" class="col-12 col-lg col-md-12 mt-2"
-                            style="text-decoration: none;">
-                            <div class=" text-center">
-                                <div class="subject-box bg-light shadow-sm ">
-                                    <img src="{{ asset('assets-guest/img/s2tsiberfisik.svg') }}" alt="Robotika"
-                                        class="subject-image" loading="lazy">
-                                    <p class="subject-name text-dark fw-bold ">S2T - Sistem <br>Siber-Fisik</p>
+                                    <p class="subject-name text-dark fw-bold">D2 Fast Track - Teknik <br> Mekatronika</p>
                                 </div>
                             </div>
                         </a>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <section id="history" class="history">
-            <div class="parallax4">
-                <div class="container pt-4 pb-5 px-5">
-                    <div class="row">
-                        <div class="col gs_reveal gs_reveal_fromLeft pt-4">
-                            <div class="row no-gutters slider-text text-md-start">
-                                <h1 class="quote">14 <span>November</span> <span>19</span>95</h1>
-                            </div>
-                        </div>
-                        <div class="col-md-6 gs_reveal gs_reveal_fromRight">
-                            <h2 class="text-white quote text-md-end pt-5">Sejarah <span class="judul">HIMAMO</span>
-                            </h2>
-                            <p class="text-white pt-2 text-md-end">
-                                HIMAMO didirikan di Bandung pada tanggal 14 November 1995.
-                                HIMAMO merupakan himpunan pertama yang didirikan di kampus Politeknik Manufaktur
-                                Negeri Bandung. Sejak Awal didirikannya himpunan ini, sudah berazaskan dan
-                                berlandaskan Pancasila dan kebenaran ilmiah tentang himpunan. HIMAMO didirikan
-                                sebagai wadah untuk mengembangkan bakat dan minat mahasiswa dalam bidang teknologi
-                                otomasi manufaktur
-                                dan mekatronika. Organisasi ini berfungsi sebagai platform untuk meningkatkan
-                                kemampuan dan keterampilan mahasiswa dalam
-                                teknologi manufaktur dan otomasi, serta meningkatkan kesadaran dan partisipasi
-                                mahasiswa dalam pengembangan teknologi
-                                manufaktur dan otomasi di Indonesia.</p>
-                        </div>
-                    </div>
-                </div>
         </section>
 
 
