@@ -228,7 +228,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="container cont-2 px-5">
+                                <div class="container cont-2 px-5">
                     <div class="row">
                         <div class="col-md-12 text-center gs_reveal">
                             <h3 class="text-dark quote">Program Studi <span class="judul">Jurusan Teknik Otomasi
@@ -264,12 +264,26 @@
                                 </div>
                             </div>
                         </a>
-                        <a href="prodi-d2-trmo" class="col-lg col-12 col-md-12 mt-2 " style="text-decoration: none;">
+                    </div>
+
+                    <div class="row pt-3 subject-list gs_reveal">
+                        <a href="prodi-d4-trsan" class="col-lg col-12 col-md-12 mt-2 " style="text-decoration: none;">
                             <div class=" text-center ">
                                 <div class="subject-box bg-light shadow-sm ">
-                                    <img src="{{ asset('assets-guest/img/trmo-d2_subject.svg') }}" alt="Robotika"
+                                    <img src="{{ asset('assets-guest/img/trsan_subject.svg') }}" alt="Robotika"
                                         class="subject-image" loading="lazy">
-                                    <p class="subject-name text-dark fw-bold">D2 Fast Track - Teknik <br> Mekatronika</p>
+                                    <p class="subject-name text-dark fw-bold">D4 - Teknologi Rekayasa <br>Sistem Aerial
+                                        Nirawak</p>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="/prodi-s2t-siber-fisik" class="col-12 col-lg col-md-12 mt-2"
+                            style="text-decoration: none;">
+                            <div class=" text-center">
+                                <div class="subject-box bg-light shadow-sm ">
+                                    <img src="{{ asset('assets-guest/img/s2tsiberfisik.svg') }}" alt="Robotika"
+                                        class="subject-image" loading="lazy">
+                                    <p class="subject-name text-dark fw-bold ">S2T - Sistem <br>Siber-Fisik</p>
                                 </div>
                             </div>
                         </a>
