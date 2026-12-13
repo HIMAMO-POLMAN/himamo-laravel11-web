@@ -292,7 +292,34 @@
             </div>
         </section>
 
-
+        <section id="history" class="history">
+            <div class="parallax4">
+                <div class="container pt-4 pb-5 px-5">
+                    <div class="row">
+                        <div class="col gs_reveal gs_reveal_fromLeft pt-4">
+                            <div class="row no-gutters slider-text text-md-start">
+                                <h1 class="quote">14 <span>November</span> <span>19</span>95</h1>
+                            </div>
+                        </div>
+                        <div class="col-md-6 gs_reveal gs_reveal_fromRight">
+                            <h2 class="text-white quote text-md-end pt-5">Sejarah <span class="judul">HIMAMO</span>
+                            </h2>
+                            <p class="text-white pt-2 text-md-end">
+                                HIMAMO didirikan di Bandung pada tanggal 14 November 1995.
+                                HIMAMO merupakan himpunan pertama yang didirikan di kampus Politeknik Manufaktur
+                                Negeri Bandung. Sejak Awal didirikannya himpunan ini, sudah berazaskan dan
+                                berlandaskan Pancasila dan kebenaran ilmiah tentang himpunan. HIMAMO didirikan
+                                sebagai wadah untuk mengembangkan bakat dan minat mahasiswa dalam bidang teknologi
+                                otomasi manufaktur
+                                dan mekatronika. Organisasi ini berfungsi sebagai platform untuk meningkatkan
+                                kemampuan dan keterampilan mahasiswa dalam
+                                teknologi manufaktur dan otomasi, serta meningkatkan kesadaran dan partisipasi
+                                mahasiswa dalam pengembangan teknologi
+                                manufaktur dan otomasi di Indonesia.</p>
+                        </div>
+                    </div>
+                </div>
+        </section>
 
         <section id="leader" class="leader">
             <div class="container cont-2 px-5">
