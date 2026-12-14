@@ -4043,4 +4043,12 @@ body:not(:has(#home)) {
     }
 }
 
-
+/* FIX UKURAN LOGO HIMAMO */
+.top-navbar img[alt="HIMAMO"] {
+    width: 100px !important;
+    height: auto !important;
+    max-width: 100px !important;
+    max-height: 40px !important;
+    object-fit: contain !important;
+    display: block !important;
+}
