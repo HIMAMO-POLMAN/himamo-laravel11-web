@@ -2,17 +2,17 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // =========================================
-    // TOP NAVBAR HIMAMO
+    // TOP NAVBAR
     // =========================================
 
     const navbarToggle = document.getElementById("topNavbarToggle");
     const navbarMenu = document.getElementById("topNavbarMenu");
     const dropdowns = document.querySelectorAll(".top-nav-dropdown");
 
-    // BUKA / TUTUP MENU MOBILE
+    // Toggle menu mobile
     if (navbarToggle && navbarMenu) {
         navbarToggle.addEventListener("click", function () {
-            navbarMenu.classList.toggle("show");
+            navbarMenu.classList.toggle("menu-open");
 
             const icon = navbarToggle.querySelector("i");
 
@@ -23,35 +23,68 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // DROPDOWN TENTANG KAMI
+    
+   
+    // =========================================
+    // MULTILEVEL DROPDOWN TENTANG KAMI
+    // =========================================
+
+    const isMobile = window.matchMedia("(max-width: 989px)");
+
     dropdowns.forEach(function (dropdown) {
+
         const dropdownToggle = dropdown.querySelector(
-            ".top-nav-dropdown-toggle"
+            ":scope > .top-nav-dropdown-toggle"
         );
 
-        if (dropdownToggle) {
-            dropdownToggle.addEventListener("click", function (event) {
-                event.preventDefault();
+        if (!dropdownToggle) return;
 
-                dropdown.classList.toggle("open");
-            });
-        }
+        dropdownToggle.addEventListener("click", function (event) {
+
+            // Desktop menggunakan hover, bukan klik
+            if (!isMobile.matches) {
+                event.preventDefault();
+                return;
+            }
+
+            // Mobile menggunakan klik
+            event.preventDefault();
+            event.stopPropagation();
+
+            const parentMenu = dropdown.parentElement;
+
+            if (parentMenu) {
+                parentMenu.querySelectorAll(
+                    ":scope > .top-nav-dropdown.open"
+                ).forEach(function (otherDropdown) {
+
+                    if (otherDropdown !== dropdown) {
+                        otherDropdown.classList.remove("open");
+                    }
+
+                });
+            }
+
+            dropdown.classList.toggle("open");
+
+        });
+
     });
 
-    // TUTUP MENU MOBILE SETELAH LINK DIPILIH
+
+    // Tutup menu setelah link diklik
     document.querySelectorAll(
         ".top-navbar-menu .top-nav-link"
     ).forEach(function (link) {
 
         link.addEventListener("click", function () {
 
-            // Jangan tutup menu ketika dropdown diklik
             if (link.classList.contains("top-nav-dropdown-toggle")) {
                 return;
             }
 
             if (navbarMenu) {
-                navbarMenu.classList.remove("show");
+                navbarMenu.classList.remove("menu-open");
             }
 
             if (navbarToggle) {
@@ -77,27 +110,43 @@ document.addEventListener("DOMContentLoaded", function () {
         ".top-navbar-menu a[data-section]"
     );
 
+    const sectionIds = [
+        "home",
+        "history",
+        "about",
+        "leader",
+        "division",
+        "ae-informasi",
+        "ae-pustaka",
+        "kalender-kegiatan"
+    ];
+
     const sections = document.querySelectorAll(
-        "#home, #history, #about, #leader, #division, #ae-informasi, #ae-pustaka, #kalender-kegiatan"
+        sectionIds.map(function (id) {
+            return "#" + id;
+        }).join(", ")
     );
 
-    if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window && sections.length > 0) {
+
         const sectionObserver = new IntersectionObserver(
             function (entries) {
 
                 entries.forEach(function (entry) {
 
                     if (entry.isIntersecting) {
+
                         const sectionId = entry.target.id;
 
                         sectionLinks.forEach(function (link) {
+
                             link.classList.toggle(
                                 "active",
                                 link.dataset.section === sectionId
                             );
+
                         });
                     }
-
                 });
 
             },
@@ -116,12 +165,16 @@ document.addEventListener("DOMContentLoaded", function () {
     // GSAP ANIMATION
     // =========================================
 
-    if (typeof gsap !== "undefined" &&
-        typeof ScrollTrigger !== "undefined") {
+    if (
+        typeof gsap !== "undefined" &&
+        typeof ScrollTrigger !== "undefined"
+    ) {
 
         gsap.registerPlugin(ScrollTrigger);
 
-        var wideScreen = window.matchMedia("(min-width: 800px)");
+        const wideScreen = window.matchMedia(
+            "(min-width: 800px)"
+        );
 
         gsap.utils.toArray(".gs_reveal").forEach(function (elem) {
 
@@ -133,7 +186,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             ScrollTrigger.matchMedia({
 
-                // DESKTOP
+                // Desktop
                 "(min-width: 800px)": function () {
 
                     ScrollTrigger.create({
@@ -154,18 +207,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 },
 
-                // MOBILE
+                // Mobile
                 "(max-width: 799px)": function () {
-
                     ScrollTrigger.saveStyles(
                         ".gs_reveal_fromLeft, .gs_reveal_fromRight, .gs_reveal"
                     );
-
-                },
-
-                // ALL SCREEN
-                "all": function () {
-                    // Tidak ada aksi tambahan
                 }
 
             });
@@ -187,109 +233,123 @@ document.addEventListener("DOMContentLoaded", function () {
     // OWL CAROUSEL
     // =========================================
 
-    if (typeof $ !== "undefined" && $.fn.owlCarousel) {
+    if (
+        typeof $ !== "undefined" &&
+        $.fn.owlCarousel
+    ) {
 
-        $(document).ready(function () {
+        // Owl One
+        $(".owl-one").owlCarousel({
+            autoplay: false,
+            margin: 30,
+            loop: true,
+            nav: true,
+            touchDrag: true,
 
-            $(".owl-one").owlCarousel({
-                autoplay: false,
-                margin: 30,
-                loop: true,
-                nav: true,
-                touchDrag: true,
-                navText: [
-                    "<i class='bx bxs-chevron-left-circle'></i>",
-                    "<i class='bx bxs-chevron-right-circle'></i>"
-                ],
-                autoplaySpeed: 1000,
-                dots: false,
-                responsiveClass: true,
-                responsive: {
-                    0: {
-                        items: 1,
-                        center: true,
-                        stagePadding: 10,
-                        singleItem: true
-                    },
-                    600: {
-                        items: 1,
-                        center: true,
-                        stagePadding: 10
-                    },
-                    1000: {
-                        items: 2,
-                        rtl: false,
-                        stagePadding: 0
-                    }
+            navText: [
+                "<i class='bx bxs-chevron-left-circle'></i>",
+                "<i class='bx bxs-chevron-right-circle'></i>"
+            ],
+
+            autoplaySpeed: 1000,
+            dots: false,
+            responsiveClass: true,
+
+            responsive: {
+                0: {
+                    items: 1,
+                    center: true,
+                    stagePadding: 10,
+                    singleItem: true
+                },
+
+                600: {
+                    items: 1,
+                    center: true,
+                    stagePadding: 10
+                },
+
+                1000: {
+                    items: 2,
+                    rtl: false,
+                    stagePadding: 0
                 }
-            });
-
-            // FEATURED CAROUSEL
-            var featuredItems = $(".featured-carousel .item").length;
-
-            $(".featured-carousel").owlCarousel({
-                loop: featuredItems > 1,
-                touchDrag: true,
-                autoplay: false,
-                autoplaySpeed: 5000,
-                dots: false,
-                responsiveClass: true,
-                navText: [
-                    "<i class='bx bxs-chevron-left-circle'></i>",
-                    "<i class='bx bxs-chevron-right-circle'></i>"
-                ],
-                nav: true,
-                responsive: {
-                    0: {
-                        items: 1,
-                        center: true,
-                        stagePadding: 10,
-                        margin: 30,
-                        singleItem: true
-                    },
-                    600: {
-                        items: 1,
-                        center: true,
-                        stagePadding: 5
-                    },
-                    1000: {
-                        items: 2,
-                        rtl: true,
-                        stagePadding: 0,
-                        margin: 30
-                    }
-                }
-            });
-
-            // TESTIMONY CAROUSEL
-            $(".carousel-testimony").owlCarousel({
-                center: true,
-                loop: true,
-                autoplay: false,
-                autoplaySpeed: 2000,
-                items: 1,
-                margin: 30,
-                stagePadding: 0,
-                nav: false,
-                dots: true,
-                responsive: {
-                    0: {
-                        items: 1
-                    },
-                    600: {
-                        items: 1
-                    },
-                    1000: {
-                        items: 3
-                    }
-                }
-            });
-
+            }
         });
+
+        // Featured Carousel
+        const featuredItems = $(".featured-carousel .item").length;
+
+        $(".featured-carousel").owlCarousel({
+            loop: featuredItems > 1,
+            touchDrag: true,
+            autoplay: false,
+            autoplaySpeed: 5000,
+            dots: false,
+            responsiveClass: true,
+
+            navText: [
+                "<i class='bx bxs-chevron-left-circle'></i>",
+                "<i class='bx bxs-chevron-right-circle'></i>"
+            ],
+
+            nav: true,
+
+            responsive: {
+                0: {
+                    items: 1,
+                    center: true,
+                    stagePadding: 10,
+                    margin: 30,
+                    singleItem: true
+                },
+
+                600: {
+                    items: 1,
+                    center: true,
+                    stagePadding: 5
+                },
+
+                1000: {
+                    items: 2,
+                    rtl: true,
+                    stagePadding: 0,
+                    margin: 30
+                }
+            }
+        });
+
+        // Carousel Testimony
+        $(".carousel-testimony").owlCarousel({
+            center: true,
+            loop: true,
+            autoplay: false,
+            autoplaySpeed: 2000,
+            items: 1,
+            margin: 30,
+            stagePadding: 0,
+            nav: false,
+            dots: true,
+
+            responsive: {
+                0: {
+                    items: 1
+                },
+
+                600: {
+                    items: 1
+                },
+
+                1000: {
+                    items: 3
+                }
+            }
+        });
+
     }
 
     // =========================================
-    // SCROLLING HEADER DAN TOMBOL KE ATAS
+    // SCROLL HEADER
     // =========================================
 
     window.addEventListener("scroll", function () {
@@ -297,26 +357,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const scroll = window.scrollY;
         const header = document.getElementById("header");
 
-        // TOMBOL KEMBALI KE ATAS
-        if (scroll > 20) {
+        if (header) {
+            header.classList.toggle("navbar-scrolled", scroll > 20);
+        }
 
-            if (mybutton) {
-                mybutton.style.display = "block";
-            }
-
-            if (header) {
-                header.classList.add("bg-light");
-            }
-
-        } else {
-
-            if (mybutton) {
-                mybutton.style.display = "none";
-            }
-
-            if (header) {
-                header.classList.remove("bg-light");
-            }
+        if (mybutton) {
+            mybutton.style.display = scroll > 20 ? "block" : "none";
         }
 
     });
@@ -332,16 +378,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const animate = function () {
 
-            const value = Number(counter.getAttribute("count"));
-            const data = Number(counter.innerText);
+            const value = Number(
+                counter.getAttribute("count")
+            );
 
+            const data = Number(counter.innerText);
             const time = value / speed;
 
             if (data < value) {
+
                 counter.innerText = Math.ceil(data + time);
+
                 setTimeout(animate, 1);
+
             } else {
+
                 counter.innerText = value;
+
             }
 
         };
@@ -354,44 +407,50 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // =========================================
-// FUNGSI GLOBAL
+// GLOBAL FUNCTIONS
 // =========================================
 
-// TOMBOL KEMBALI KE ATAS
+// Tombol kembali ke atas
 function topFunction() {
     document.body.scrollTop = 0;
     document.documentElement.scrollTop = 0;
 }
 
-// PRELOADER
+
+// Preloader
 function load() {
+
     const loading = document.getElementById("loading");
 
     if (loading) {
+
         setTimeout(function () {
             loading.style.display = "none";
         }, 1500);
+
     }
+
 }
 
-// =========================================
-// GSAP HELPER FUNCTIONS
-// =========================================
 
+// GSAP Animation
 function animateFrom(elem, direction) {
 
     direction = direction || 1;
 
-    var x = 0;
-    var y = direction * 100;
+    let x = 0;
+    let y = direction * 100;
 
     if (elem.classList.contains("gs_reveal_fromLeft")) {
+
         x = -100;
         y = 0;
 
     } else if (elem.classList.contains("gs_reveal_fromRight")) {
+
         x = 100;
         y = 0;
+
     }
 
     gsap.fromTo(
@@ -410,16 +469,25 @@ function animateFrom(elem, direction) {
             overwrite: "auto"
         }
     );
+
 }
 
+
+// Hide element
 function hide(elem) {
+
     gsap.set(elem, {
         autoAlpha: 0
     });
+
 }
 
+
+// Show element
 function unhide(elem) {
+
     gsap.set(elem, {
         autoAlpha: 1
     });
+
 }

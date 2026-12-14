@@ -296,3 +296,92 @@
 [data-theme="dark"] .kalender-section .modal-detail-item p {
     color: #eeeeee !important;
 }
+
+/* =====================================
+   DARK MODE - NAVBAR DROPDOWN
+===================================== */
+
+/* Background semua dropdown */
+[data-theme="dark"] .top-nav-dropdown-menu {
+    background-color: #222831 !important;
+    border: 1px solid #3b4653 !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Tulisan dropdown */
+[data-theme="dark"] .top-nav-dropdown-menu a {
+    color: #eeeeee !important;
+    background-color: transparent !important;
+}
+
+/* Hover dropdown */
+[data-theme="dark"] .top-nav-dropdown-menu a:hover {
+    color: #ffffff !important;
+    background-color: #028784 !important;
+}
+
+/* Item yang sedang aktif */
+[data-theme="dark"] .top-nav-dropdown-menu li:hover,
+[data-theme="dark"] .top-nav-dropdown-menu li.active {
+    background-color: #303945 !important;
+}
+
+/* Panah dropdown */
+[data-theme="dark"] .top-nav-dropdown-menu i {
+    color: #eeeeee !important;
+}
+
+/* =====================================
+   DARK MODE - TOP NAVBAR
+===================================== */
+
+/* Navbar saat berada di paling atas */
+[data-theme="dark"] .top-navbar:not(.navbar-scrolled) {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Navbar setelah halaman di-scroll */
+[data-theme="dark"] .top-navbar.navbar-scrolled {
+    background: #393e46 !important;
+    background-color: #393e46 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Warna tulisan menu utama tetap hijau */
+[data-theme="dark"] .top-navbar .top-nav-link,
+[data-theme="dark"] .top-navbar .top-nav-dropdown-toggle {
+    color: #5b8e91 !important;
+}
+
+/* Hover dan menu aktif */
+[data-theme="dark"] .top-navbar .top-nav-link:hover,
+[data-theme="dark"] .top-navbar .top-nav-dropdown-toggle:hover,
+[data-theme="dark"] .top-navbar .top-nav-link.active {
+    color: #70aaa5 !important;
+}
+
+/* Ikon panah dan tombol navbar */
+[data-theme="dark"] .top-navbar .top-navbar-menu i,
+[data-theme="dark"] .top-navbar .top-navbar-toggle {
+    color: #5b8e91 !important;
+}
+
+/* Background dropdown */
+[data-theme="dark"] .top-navbar .top-nav-dropdown-menu {
+    background-color: #393e46 !important;
+    border: 1px solid #505761 !important;
+}
+
+/* Tulisan dropdown */
+[data-theme="dark"] .top-navbar .top-nav-dropdown-menu a {
+    color: #5b8e91 !important;
+    background-color: transparent !important;
+}
+
+/* Hover dropdown */
+[data-theme="dark"] .top-navbar .top-nav-dropdown-menu a:hover {
+    background-color: #458483 !important;
+    color: #ffffff !important;
+}

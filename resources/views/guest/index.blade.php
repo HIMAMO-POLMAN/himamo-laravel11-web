@@ -228,7 +228,7 @@
                         </div>
                     </div>
                 </div>
-                                <div class="container cont-2 px-5">
+                <div class="container cont-2 px-5">
                     <div class="row">
                         <div class="col-md-12 text-center gs_reveal">
                             <h3 class="text-dark quote">Program Studi <span class="judul">Jurusan Teknik Otomasi
@@ -267,7 +267,7 @@
                     </div>
 
                     <div class="row pt-3 subject-list gs_reveal">
-                        <a href="prodi-d4-trsan" class="col-lg col-12 col-md-12 mt-2 " style="text-decoration: none;">
+                        <a href="https://polman-bandung.ac.id/sarjana-terapan-teknologi-rekayasa-sistem-aerial-nirawak/" target="_blank" rel="noopener noreferrer" class="col-lg col-12 col-md-12 mt-2 " style="text-decoration: none;">
                             <div class=" text-center ">
                                 <div class="subject-box bg-light shadow-sm ">
                                     <img src="{{ asset('assets-guest/img/trsan_subject.svg') }}" alt="Robotika"
@@ -277,7 +277,7 @@
                                 </div>
                             </div>
                         </a>
-                        <a href="/prodi-s2t-siber-fisik" class="col-12 col-lg col-md-12 mt-2"
+                        <a href="https://polman-bandung.ac.id/magister-terapan-sistem-siber-fisik-cyber-physical-system/" target="_blank" rel="noopener noreferrer" class="col-12 col-lg col-md-12 mt-2"
                             style="text-decoration: none;">
                             <div class=" text-center">
                                 <div class="subject-box bg-light shadow-sm ">

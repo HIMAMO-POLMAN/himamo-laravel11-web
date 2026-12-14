@@ -78,7 +78,10 @@
             </table>
         </div>
 
-        {{ $leaders->links() }}
+        <div class="leader-pagination">
+            {{ $leaders->links('pagination::bootstrap-4') }}
+        </div>
+
     </div>
 </div>
 

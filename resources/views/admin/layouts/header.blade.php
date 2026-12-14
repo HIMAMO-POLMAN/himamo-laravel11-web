@@ -42,7 +42,33 @@
     <link rel="stylesheet" href="{{ asset('assets/vendor/libs/apex-charts/apex-charts.css') }}" />
 
     <!-- Page CSS -->
+    <!-- Custom Admin CSS -->
+<style>
+    /* Pagination Ketua Himpunan */
+    .leader-pagination {
+        margin-top: 20px;
+    }
 
+    .leader-pagination .pagination {
+        margin-bottom: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .leader-pagination .page-link {
+        width: auto !important;
+        height: auto !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+        padding: 7px 12px !important;
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
     <!-- Helpers -->
     <script src="{{ asset('assets/vendor/js/helpers.js') }}"></script>
 

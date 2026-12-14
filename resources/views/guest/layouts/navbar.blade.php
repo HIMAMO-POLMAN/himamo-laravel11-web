@@ -13,14 +13,7 @@
 
     {{-- MENU NAVBAR --}}
     <nav class="top-navbar-menu" id="topNavbarMenu">
-
-        {{-- HOME --}}
-        <a href="{{ route('home') }}"
-            class="top-nav-link"
-            data-section="home">
-            Home
-        </a>
-
+        
         {{-- DROPDOWN TENTANG KAMI --}}
         <div class="top-nav-dropdown">
 
@@ -31,36 +24,61 @@
 
             <div class="top-nav-dropdown-menu">
 
-                {{-- ABOUT --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#history' : url('/#history') }}"
-                    class="top-nav-link"
-                    data-section="history">
-                    About
+                {{-- PROFIL --}}
+                <a href="{{ route('about') }}" class="top-nav-link">
+                    Profil
                 </a>
 
-                {{-- HISTORY --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#about' : url('/#about') }}"
-                    class="top-nav-link"
-                    data-section="about">
-                    History
-                </a>
+                {{-- JURUSAN --}}
+                <div class="top-nav-dropdown">
 
-                {{-- DIVISION --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#leader' : url('/#leader') }}"
-                    class="top-nav-link"
-                    data-section="leader">
-                    Division
-                </a>
+                    <a href="#" class="top-nav-link top-nav-dropdown-toggle">
+                        Program Studi
+                        <i class='bx bx-chevron-left'></i>
+                    </a>
 
-                {{-- LEADERSHIP --}}
-                <a href="{{ Route::currentRouteNamed('home') ? '#division' : url('/#division') }}"
-                    class="top-nav-link"
-                    data-section="division">
-                    Leadership
-                </a>
+                    <div class="top-nav-dropdown-menu">
+
+                        <a href="{{ route('prodi-d4-tro') }}" class="top-nav-link">
+                            Teknologi Rekayasa Otomasi (TRO)
+                        </a>
+
+                        <a href="{{ route('prodi-d4-trmo') }}" class="top-nav-link">
+                            Teknologi Rekayasa Mekatronika (TRMO)
+                        </a>
+
+                        <a href="{{ route('prodi-d4-trin') }}" class="top-nav-link">
+                            Teknologi Rekayasa Informatika Industri (TRIN)
+                        </a>
+
+                        <a href="https://polman-bandung.ac.id/sarjana-terapan-teknologi-rekayasa-sistem-aerial-nirawak/" target="_blank" rel="noopener noreferrer" class="top-nav-link">
+                            Teknologi Rekayasa Aerial Niarawak (TRSA)
+                        </a>
+
+                         <a href="https://polman-bandung.ac.id/magister-terapan-sistem-siber-fisik-cyber-physical-system/" target="_blank" rel="noopener noreferrer" class="top-nav-link">
+                            S2T-Sistem Siber Fisik
+                        </a>
+                        
+
+                    </div>
+                </div>
+
+                {{-- KABINET --}}
+                <div class="top-nav-dropdown">
+                    <a href="#" class="top-nav-link top-nav-dropdown-toggle">
+                        Kabinet <i class='bx bx-chevron-left'></i>
+                    </a>
+
+                    <div class="top-nav-dropdown-menu">
+                        <a href="{{ route('home') }}#division" class="top-nav-link">
+                            Melaju Bersama 2025/2026
+                        </a>
+                    </div>
+                </div>
 
             </div>
         </div>
+
 
         {{-- AE INFORMASI --}}
         <a href="{{ Route::currentRouteNamed('home') ? '#ae-informasi' : url('/#ae-informasi') }}"
@@ -86,7 +104,7 @@
         {{-- CONTACT --}}
         <a href="{{ route('contact') }}"
             class="top-nav-link @if (Route::currentRouteNamed('contact')) active @endif">
-            Contact
+            Hubungi Kami
         </a>
 
         {{-- DARK MODE --}}
