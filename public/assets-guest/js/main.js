@@ -1,415 +1,415 @@
-﻿document.addEventListener("DOMContentLoaded", function (event) {
+﻿
+document.addEventListener("DOMContentLoaded", function () {
 
-    const showNavbar = (toggleId, navId, bodyId, headerId) => {
-        const toggle = document.getElementById(toggleId),
-            nav = document.getElementById(navId),
-            bodypd = document.getElementById(bodyId),
-            headerpd = document.getElementById(headerId)
+    // =========================================
+    // TOP NAVBAR HIMAMO
+    // =========================================
 
-        // Validate that all variables exist
-        if (toggle && nav && bodypd && headerpd) {
-            toggle.addEventListener('click', () => {
-                // show navbar
-                nav.classList.toggle('show')
-                // change icon
-                toggle.classList.toggle('bx-x')
-                // add padding to body
-                bodypd.classList.toggle('body-pd')
-                // add padding to header
-                headerpd.classList.toggle('header-pd')
-            })
-        }
+    const navbarToggle = document.getElementById("topNavbarToggle");
+    const navbarMenu = document.getElementById("topNavbarMenu");
+    const dropdowns = document.querySelectorAll(".top-nav-dropdown");
+
+    // BUKA / TUTUP MENU MOBILE
+    if (navbarToggle && navbarMenu) {
+        navbarToggle.addEventListener("click", function () {
+            navbarMenu.classList.toggle("show");
+
+            const icon = navbarToggle.querySelector("i");
+
+            if (icon) {
+                icon.classList.toggle("bx-menu");
+                icon.classList.toggle("bx-x");
+            }
+        });
     }
 
-    showNavbar('header-toggle', 'nav-bar', 'body-pd', 'header')
+    // DROPDOWN TENTANG KAMI
+    dropdowns.forEach(function (dropdown) {
+        const dropdownToggle = dropdown.querySelector(
+            ".top-nav-dropdown-toggle"
+        );
 
-    /*===== LINK ACTIVE =====*/
-    const linkColor = document.querySelectorAll('.nav_link')
+        if (dropdownToggle) {
+            dropdownToggle.addEventListener("click", function (event) {
+                event.preventDefault();
 
-    function colorLink() {
-        if (linkColor) {
-            linkColor.forEach(l => l.classList.remove('active'))
-            this.classList.add('active')
+                dropdown.classList.toggle("open");
+            });
         }
-    }
-    linkColor.forEach(l => l.addEventListener('click', colorLink))
+    });
 
-    //gsap
+    // TUTUP MENU MOBILE SETELAH LINK DIPILIH
+    document.querySelectorAll(
+        ".top-navbar-menu .top-nav-link"
+    ).forEach(function (link) {
 
-    gsap.registerPlugin(ScrollTrigger);
+        link.addEventListener("click", function () {
 
-    var wideScreen = window.matchMedia("(min-width: 800px)");
-    var narrowScreen = window.matchMedia("(max-width: 799px)");
+            // Jangan tutup menu ketika dropdown diklik
+            if (link.classList.contains("top-nav-dropdown-toggle")) {
+                return;
+            }
 
-    gsap.utils.toArray(".gs_reveal").forEach(function (elem) {
+            if (navbarMenu) {
+                navbarMenu.classList.remove("show");
+            }
 
-        if (wideScreen.matches) {
-            hide(elem); // assure that the element is hidden when scrolled into view above 800px screen-width
-        } else {
-            unhide(elem); // assures that the element is visible when scrolled into view below 800px screen-width
-        }
+            if (navbarToggle) {
+                const icon = navbarToggle.querySelector("i");
 
+                if (icon) {
+                    icon.classList.add("bx-menu");
+                    icon.classList.remove("bx-x");
+                }
+            }
 
-        ScrollTrigger.matchMedia({
-            // desktop
-            "(min-width: 800px)": function () {
-                // setup animations and ScrollTriggers for screens 800px wide or greater (desktop) here...
-                // These ScrollTriggers will be reverted/killed when the media query doesn't match anymore.
+            dropdowns.forEach(function (dropdown) {
+                dropdown.classList.remove("open");
+            });
+        });
+    });
 
-                ScrollTrigger.create({
-                    trigger: elem,
-                    onEnter: function () {
-                        animateFrom(elem)
-                    },
-                    onEnterBack: function () {
-                        animateFrom(elem, -1)
-                    },
-                    onLeave: function () {
-                        hide(elem)
-                    } // assure that the element is hidden when scrolled into view
+    // =========================================
+    // ACTIVE NAVBAR BERDASARKAN SECTION
+    // =========================================
+
+    const sectionLinks = document.querySelectorAll(
+        ".top-navbar-menu a[data-section]"
+    );
+
+    const sections = document.querySelectorAll(
+        "#home, #history, #about, #leader, #division, #ae-informasi, #ae-pustaka, #kalender-kegiatan"
+    );
+
+    if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver(
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.id;
+
+                        sectionLinks.forEach(function (link) {
+                            link.classList.toggle(
+                                "active",
+                                link.dataset.section === sectionId
+                            );
+                        });
+                    }
+
                 });
 
             },
-
-            // mobile
-            "(max-width: 799px)": function () {
-                // The ScrollTriggers created inside these functions are segregated and get
-                // reverted/killed when the media query doesn't match anymore.
-
-                ScrollTrigger.saveStyles(".gs_reveal_fromLeft, .gs_reveal_fromRight, .gs_reveal");
-
-                // return function() {
-                //   gsap.kill();
-                //   other cleanup code can go here.
-                // };
-            },
-
-            // all
-            "all": function () {
-                // ScrollTriggers created here aren't associated with a particular media query,
-                // so they persist.
+            {
+                rootMargin: "-30% 0px -60% 0px",
+                threshold: 0
             }
+        );
+
+        sections.forEach(function (section) {
+            sectionObserver.observe(section);
         });
+    }
+
+    // =========================================
+    // GSAP ANIMATION
+    // =========================================
+
+    if (typeof gsap !== "undefined" &&
+        typeof ScrollTrigger !== "undefined") {
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        var wideScreen = window.matchMedia("(min-width: 800px)");
+
+        gsap.utils.toArray(".gs_reveal").forEach(function (elem) {
+
+            if (wideScreen.matches) {
+                hide(elem);
+            } else {
+                unhide(elem);
+            }
+
+            ScrollTrigger.matchMedia({
+
+                // DESKTOP
+                "(min-width: 800px)": function () {
+
+                    ScrollTrigger.create({
+                        trigger: elem,
+
+                        onEnter: function () {
+                            animateFrom(elem);
+                        },
+
+                        onEnterBack: function () {
+                            animateFrom(elem, -1);
+                        },
+
+                        onLeave: function () {
+                            hide(elem);
+                        }
+                    });
+
+                },
+
+                // MOBILE
+                "(max-width: 799px)": function () {
+
+                    ScrollTrigger.saveStyles(
+                        ".gs_reveal_fromLeft, .gs_reveal_fromRight, .gs_reveal"
+                    );
+
+                },
+
+                // ALL SCREEN
+                "all": function () {
+                    // Tidak ada aksi tambahan
+                }
+
+            });
+
+        });
+    }
+
+    // =========================================
+    // TOMBOL KEMBALI KE ATAS
+    // =========================================
+
+    const mybutton = document.getElementById("myBtn");
+
+    if (mybutton) {
+        mybutton.style.display = "none";
+    }
+
+    // =========================================
+    // OWL CAROUSEL
+    // =========================================
+
+    if (typeof $ !== "undefined" && $.fn.owlCarousel) {
+
+        $(document).ready(function () {
+
+            $(".owl-one").owlCarousel({
+                autoplay: false,
+                margin: 30,
+                loop: true,
+                nav: true,
+                touchDrag: true,
+                navText: [
+                    "<i class='bx bxs-chevron-left-circle'></i>",
+                    "<i class='bx bxs-chevron-right-circle'></i>"
+                ],
+                autoplaySpeed: 1000,
+                dots: false,
+                responsiveClass: true,
+                responsive: {
+                    0: {
+                        items: 1,
+                        center: true,
+                        stagePadding: 10,
+                        singleItem: true
+                    },
+                    600: {
+                        items: 1,
+                        center: true,
+                        stagePadding: 10
+                    },
+                    1000: {
+                        items: 2,
+                        rtl: false,
+                        stagePadding: 0
+                    }
+                }
+            });
+
+            // FEATURED CAROUSEL
+            var featuredItems = $(".featured-carousel .item").length;
+
+            $(".featured-carousel").owlCarousel({
+                loop: featuredItems > 1,
+                touchDrag: true,
+                autoplay: false,
+                autoplaySpeed: 5000,
+                dots: false,
+                responsiveClass: true,
+                navText: [
+                    "<i class='bx bxs-chevron-left-circle'></i>",
+                    "<i class='bx bxs-chevron-right-circle'></i>"
+                ],
+                nav: true,
+                responsive: {
+                    0: {
+                        items: 1,
+                        center: true,
+                        stagePadding: 10,
+                        margin: 30,
+                        singleItem: true
+                    },
+                    600: {
+                        items: 1,
+                        center: true,
+                        stagePadding: 5
+                    },
+                    1000: {
+                        items: 2,
+                        rtl: true,
+                        stagePadding: 0,
+                        margin: 30
+                    }
+                }
+            });
+
+            // TESTIMONY CAROUSEL
+            $(".carousel-testimony").owlCarousel({
+                center: true,
+                loop: true,
+                autoplay: false,
+                autoplaySpeed: 2000,
+                items: 1,
+                margin: 30,
+                stagePadding: 0,
+                nav: false,
+                dots: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    600: {
+                        items: 1
+                    },
+                    1000: {
+                        items: 3
+                    }
+                }
+            });
+
+        });
+    }
+
+    // =========================================
+    // SCROLLING HEADER DAN TOMBOL KE ATAS
+    // =========================================
+
+    window.addEventListener("scroll", function () {
+
+        const scroll = window.scrollY;
+        const header = document.getElementById("header");
+
+        // TOMBOL KEMBALI KE ATAS
+        if (scroll > 20) {
+
+            if (mybutton) {
+                mybutton.style.display = "block";
+            }
+
+            if (header) {
+                header.classList.add("bg-light");
+            }
+
+        } else {
+
+            if (mybutton) {
+                mybutton.style.display = "none";
+            }
+
+            if (header) {
+                header.classList.remove("bg-light");
+            }
+        }
+
     });
+
+    // =========================================
+    // COUNTER UP
+    // =========================================
+
+    const counters = document.querySelectorAll(".value");
+    const speed = 1000;
+
+    counters.forEach(function (counter) {
+
+        const animate = function () {
+
+            const value = Number(counter.getAttribute("count"));
+            const data = Number(counter.innerText);
+
+            const time = value / speed;
+
+            if (data < value) {
+                counter.innerText = Math.ceil(data + time);
+                setTimeout(animate, 1);
+            } else {
+                counter.innerText = value;
+            }
+
+        };
+
+        animate();
+
+    });
+
 });
 
 
+// =========================================
+// FUNGSI GLOBAL
+// =========================================
 
-// AMBIL ICON SIDEBAR
-var nav_home = document.querySelector('.nav_list a:nth-child(1)');
-var nav_aeinformasi = document.querySelector('.nav_list a:nth-child(2)');
-var nav_aepustaka = document.querySelector('.nav_list a:nth-child(3)');
-var nav_about = document.querySelector('.nav_list a:nth-child(4)');
-var nav_history = document.querySelector('.nav_list a:nth-child(5)');
-var nav_divisi = document.querySelector('.nav_list a:nth-child(6)');
-var nav_leader = document.querySelector('.nav_list a:nth-child(7)');
-
-// AMBIL TINGGI SECTION DENGAN AMAN
-function getSectionHeight(selector) {
-    const section = document.querySelector(selector);
-    return section ? section.clientHeight : 0;
-}
-
-var home_value = getSectionHeight('section#home .carousel') - 100;
-var about_value = getSectionHeight('section#about .container');
-var history_value = getSectionHeight('section#history .container');
-var division_value = getSectionHeight('section#division .container');
-var leader_value = getSectionHeight('section#leader .container');
-var aepustaka_value = getSectionHeight('section#ae-pustaka .container');
-var aeinformasi_value = getSectionHeight('section#ae-informasi .container');
-
-// CEK APAKAH SEDANG BERADA DI HALAMAN HOME
-var isHomePage = !!document.querySelector('section#home .carousel');
-
-// TOMBOL KE ATAS
-mybutton = document.getElementById("myBtn");
-
+// TOMBOL KEMBALI KE ATAS
 function topFunction() {
     document.body.scrollTop = 0;
     document.documentElement.scrollTop = 0;
 }
 
-$(document).ready(function () {
-    $('.owl-one').owlCarousel({
-        autoplay: false,
-        margin: 30,
-        loop: true,
-        nav: true,
-        touchDrag: true,
-        navText: ["<i class='bx bxs-chevron-left-circle'></i>", "<i class='bx bxs-chevron-right-circle'></i>"],
-        autoplaySpeed: 1000,
-        dots: false,
-        responsiveClass: true,
-        responsive: {
-            0: {
-                items: 1,
-                center: true,
-                stagePadding: 10,
-                singleItem: true,
-            },
-            600: {
-                items: 1,
-                center: true,
-                stagePadding: 10,
-            },
-            1000: {
-                items: 2,
-                rtl: false,
-                stagePadding: 0,
-            }
-        }
-    });
-
-    // Check if there are multiple items before enabling loop
-    var featuredItems = $('.featured-carousel .item').length;
-
-    $('.featured-carousel').owlCarousel({
-        loop: featuredItems > 1,  // Only loop if more than 1 item
-        touchDrag: true,
-        autoplay: false,
-        autoplaySpeed: 5000,
-        dots: false,
-        responsiveClass: true,
-        navText: ["<i class='bx bxs-chevron-left-circle'></i>", "<i class='bx bxs-chevron-right-circle'></i>"],
-        nav: true,
-        responsive: {
-            0: {
-                items: 1,
-                center: true,
-                stagePadding: 10,
-                margin: 30,
-                singleItem: true,
-
-            },
-            600: {
-                items: 1,
-                center: true,
-                stagePadding: 5,
-            },
-            1000: {
-                items: 2,
-                rtl: true,
-                stagePadding: 0,
-                margin: 30,
-            }
-        }
-    });
-
-    $('.carousel-testimony').owlCarousel({
-        center: true,
-        loop: true,
-        autoplay: false,
-        autoplaySpeed: 2000,
-        items: 1,
-        margin: 30,
-        stagePadding: 0,
-        nav: false,
-        dots: true,
-        responsive: {
-            0: {
-                items: 1
-            },
-            600: {
-                items: 1
-            },
-            1000: {
-                items: 3
-            }
-        }
-    });
-
-
-    // SCROLLING
-
-// SCROLLING
-    $(window).scroll(function () {
-        var scroll = $(window).scrollTop();
-
-        // Tombol kembali ke atas
-        if (scroll > 20) {
-            if (mybutton) {
-                mybutton.style.display = "block";
-            }
-
-            document.getElementById("header")?.classList.add('bg-light');
-        } else {
-            if (mybutton) {
-                mybutton.style.display = "none";
-            }
-
-            document.getElementById("header")?.classList.remove('bg-light');
-        }
-
-        // Navigasi berdasarkan posisi section hanya berjalan di halaman Home
-        if (!isHomePage) {
-            return;
-        }
-
-        // Kembali ke menu Home saat berada di bagian paling atas
-        if (scroll <= 20) {
-            nav_home?.classList.add("active");
-            nav_about?.classList.remove("active");
-            nav_history?.classList.remove("active");
-            nav_divisi?.classList.remove("active");
-            nav_leader?.classList.remove("active");
-            nav_aepustaka?.classList.remove("active");
-            nav_aeinformasi?.classList.remove("active");
-            return;
-        }
-
-        if (scroll > home_value &&
-            scroll < (home_value + aeinformasi_value)) {
-
-            nav_about?.classList.remove('active');
-            nav_home?.classList.remove('active');
-            nav_history?.classList.remove('active');
-            nav_divisi?.classList.remove('active');
-            nav_leader?.classList.remove('active');
-            nav_aepustaka?.classList.remove('active');
-            nav_aeinformasi?.classList.add('active');
-
-        } else if (
-            scroll > (home_value + aeinformasi_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value)
-        ) {
-
-            nav_history?.classList.remove('active');
-            nav_about?.classList.remove('active');
-            nav_home?.classList.remove('active');
-            nav_divisi?.classList.remove('active');
-            nav_leader?.classList.remove('active');
-            nav_aepustaka?.classList.add('active');
-            nav_aeinformasi?.classList.remove('active');
-
-        // SECTION HISTORY
-        } else if (
-            scroll > (home_value + aeinformasi_value + aepustaka_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + history_value)
-        ) {
-
-            nav_history?.classList.remove('active');
-            nav_about?.classList.add('active');
-            nav_home?.classList.remove('active');
-            nav_divisi?.classList.remove('active');
-            nav_leader?.classList.remove('active');
-            nav_aepustaka?.classList.remove('active');
-            nav_aeinformasi?.classList.remove('active');
-
-        // SECTION ABOUT
-        } else if (
-            scroll > (home_value + aeinformasi_value + aepustaka_value + history_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + history_value + about_value)
-        ) {
-
-            nav_about?.classList.remove('active');
-            nav_history?.classList.add('active');
-            nav_home?.classList.remove('active');
-            nav_divisi?.classList.remove('active');
-            nav_leader?.classList.remove('active');
-            nav_aepustaka?.classList.remove('active');
-            nav_aeinformasi?.classList.remove('active');
-        } else if (
-            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value)
-        ) {
-
-            nav_history?.classList.remove('active');
-            nav_about?.classList.remove('active');
-            nav_home?.classList.remove('active');
-            nav_divisi?.classList.add('active');
-            nav_leader?.classList.remove('active');
-            nav_aepustaka?.classList.remove('active');
-            nav_aeinformasi?.classList.remove('active');
-
-        } else if (
-            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value) &&
-            scroll < (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value + leader_value)
-        ) {
-
-            nav_history?.classList.remove('active');
-            nav_about?.classList.remove('active');
-            nav_home?.classList.remove('active');
-            nav_divisi?.classList.remove('active');
-            nav_leader?.classList.add('active');
-            nav_aepustaka?.classList.remove('active');
-            nav_aeinformasi?.classList.remove('active');
-
-        } else if (
-            scroll > (home_value + aeinformasi_value + aepustaka_value + about_value + history_value + division_value + leader_value)
-        ) {
-
-            nav_history?.classList.remove('active');
-            nav_about?.classList.remove('active');
-            nav_home?.classList.remove('active');
-            nav_divisi?.classList.remove('active');
-            nav_leader?.classList.remove('active');
-            nav_aepustaka?.classList.remove('active');
-            nav_aeinformasi?.classList.remove('active');
-        }
-    });
-});
-
-// COUNTER UP FUNCTION
-const counters = document.querySelectorAll('.value');
-const speed = 1000;
-
-counters.forEach(counter => {
-    const animate = () => {
-        const value = +counter.getAttribute('count');
-        const data = +counter.innerText;
-
-        const time = value / speed;
-        if (data < value) {
-            counter.innerText = Math.ceil(data + time);
-            setTimeout(animate, 1);
-        } else {
-            counter.innerText = value;
-        }
-
-    }
-
-    animate();
-});
-
-
-
 // PRELOADER
-var preloader = document.getElementById("loading");
-
 function load() {
     const loading = document.getElementById("loading");
 
     if (loading) {
         setTimeout(function () {
-            loading.style.display = 'none';
+            loading.style.display = "none";
         }, 1500);
     }
 }
 
-function animateFrom(elem, direction) {
-    direction = direction | 1;
+// =========================================
+// GSAP HELPER FUNCTIONS
+// =========================================
 
-    var x = 0,
-        y = direction * 100;
+function animateFrom(elem, direction) {
+
+    direction = direction || 1;
+
+    var x = 0;
+    var y = direction * 100;
+
     if (elem.classList.contains("gs_reveal_fromLeft")) {
         x = -100;
         y = 0;
+
     } else if (elem.classList.contains("gs_reveal_fromRight")) {
         x = 100;
         y = 0;
     }
-    gsap.fromTo(elem, {
-        x: x,
-        y: y,
-        autoAlpha: 0
-    }, {
-        duration: 1.5,
-        x: 0,
-        y: 0,
-        autoAlpha: 1,
-        ease: "expo",
-        overwrite: "auto"
-    });
+
+    gsap.fromTo(
+        elem,
+        {
+            x: x,
+            y: y,
+            autoAlpha: 0
+        },
+        {
+            duration: 1.5,
+            x: 0,
+            y: 0,
+            autoAlpha: 1,
+            ease: "expo",
+            overwrite: "auto"
+        }
+    );
 }
 
 function hide(elem) {
