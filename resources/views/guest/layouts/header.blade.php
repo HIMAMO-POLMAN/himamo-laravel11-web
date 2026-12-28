@@ -47,7 +47,7 @@
 
 
     {{-- Custom CSS --}}
-    <link href="{{ asset('assets-guest/css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets-guest/css/style.css') }}?v=4" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets-guest/css/dark-mode.css') }}">
 
     {{-- Favicon and Icons --}}

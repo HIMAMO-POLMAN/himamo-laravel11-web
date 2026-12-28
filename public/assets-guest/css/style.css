@@ -4052,3 +4052,216 @@ body:not(:has(#home)) {
     object-fit: contain !important;
     display: block !important;
 }
+
+/* =====================================
+   FIX LOGO HIMAMO KHUSUS MOBILE
+===================================== */
+
+@media screen and (max-width: 989px) {
+    .top-navbar img[alt="HIMAMO"] {
+        display: block !important;
+        width: 75px !important;
+        height: 28px !important;
+        min-width: 75px !important;
+        max-width: 75px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        object-fit: contain !important;
+    }
+
+    .top-navbar .top-navbar-brand {
+        width: 85px !important;
+        max-width: 85px !important;
+        height: 40px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+}
+
+/* =========================================
+   FIX DROPDOWN TENTANG KAMI DI MOBILE
+========================================= */
+
+@media screen and (max-width: 989px) {
+
+    /* Dropdown utama tertutup secara default */
+    .top-navbar-menu > .top-nav-dropdown > .top-nav-dropdown-menu {
+        display: none !important;
+    }
+
+    /* Dropdown utama hanya terbuka saat diklik */
+    .top-navbar-menu > .top-nav-dropdown.open > .top-nav-dropdown-menu {
+        display: block !important;
+    }
+
+    /* Submenu Jurusan dan Kabinet tertutup secara default */
+    .top-nav-dropdown-menu > .top-nav-dropdown > .top-nav-dropdown-menu {
+        display: none !important;
+    }
+
+    /* Submenu hanya terbuka saat diklik */
+    .top-nav-dropdown-menu > .top-nav-dropdown.open > .top-nav-dropdown-menu {
+        display: block !important;
+    }
+}
+
+
+/* =========================================
+   FIX RESPONSIVE NAVBAR MOBILE
+========================================= */
+
+@media screen and (max-width: 989px) {
+
+    /* Navbar utama */
+    .top-navbar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        position: relative !important;
+    }
+
+    /* Tombol hamburger */
+    .top-navbar .top-navbar-toggle {
+        display: block !important;
+        margin-left: auto !important;
+        order: 2 !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Menu disembunyikan secara default */
+    .top-navbar .top-navbar-menu {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+
+        width: 100% !important;
+        max-height: calc(100vh - 70px) !important;
+        overflow-y: auto !important;
+
+        display: none !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+
+        margin: 0 !important;
+        padding: 15px 22px 25px !important;
+
+        transform: none !important;
+        gap: 5px !important;
+
+        z-index: 9999 !important;
+    }
+
+    /* Menu hanya tampil ketika hamburger ditekan */
+    .top-navbar .top-navbar-menu.menu-open {
+        display: flex !important;
+    }
+}
+
+
+/* =========================================
+   FIX FINAL RESPONSIVE NAVBAR MOBILE
+========================================= */
+
+@media screen and (max-width: 989px) {
+
+    .top-navbar {
+        display: flex !important;
+        position: relative !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        height: 60px !important;
+        min-height: 60px !important;
+        padding: 0 16px !important;
+    }
+
+    .top-navbar .top-navbar-brand {
+        margin: 0 !important;
+        order: 1 !important;
+    }
+
+    .top-navbar .top-navbar-toggle {
+        display: block !important;
+        order: 2 !important;
+        margin-left: auto !important;
+        flex-shrink: 0 !important;
+        z-index: 10001 !important;
+    }
+
+    /* Menu disembunyikan sebelum hamburger diklik */
+    .top-navbar .top-navbar-menu {
+        display: none !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 15px 20px 25px !important;
+        transform: none !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 5px !important;
+        max-height: calc(100vh - 60px) !important;
+        overflow-y: auto !important;
+        background: #fff !important;
+        z-index: 10000 !important;
+    }
+
+    /* Menu hanya muncul setelah tombol hamburger diklik */
+    .top-navbar .top-navbar-menu.menu-open {
+        display: flex !important;
+    }
+
+    /* Dropdown tertutup secara default */
+    .top-navbar .top-nav-dropdown-menu {
+        display: none !important;
+        position: static !important;
+        width: 100% !important;
+        transform: none !important;
+    }
+
+    /* Dropdown terbuka setelah diklik */
+    .top-navbar .top-nav-dropdown.open > .top-nav-dropdown-menu {
+        display: block !important;
+    }
+}
+
+/* FIX GAP PUTIH DI ATAS NAVBAR MOBILE */
+@media screen and (max-width: 989px) {
+
+    html,
+    body {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    .top-navbar {
+        margin-top: 0 !important;
+        top: 0 !important;
+    }
+
+    #header {
+        margin-top: 0 !important;
+        top: 0 !important;
+    }
+}
+
+/* FIX NAVBAR MENEMPEL KE ATAS MOBILE */
+@media screen and (max-width: 989px) {
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    #header.top-navbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        z-index: 99999 !important;
+    }
+}

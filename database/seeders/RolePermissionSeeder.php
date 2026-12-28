@@ -10,7 +10,7 @@ class RolePermissionSeeder extends Seeder
 {
     public function run(): void
     {
-        $roles = ['admin', 'ekraf', 'pubdok','BPM'];
+        $roles = ['admin', 'ekraf', 'pubdok', 'BPM'];
 
         $permissions = [
             'user.view',
@@ -33,7 +33,7 @@ class RolePermissionSeeder extends Seeder
             'information.update',
             'information.delete',
 
-             'library.view',
+            'library.view',
             'library.create',
             'library.update',
             'library.delete',
@@ -45,14 +45,29 @@ class RolePermissionSeeder extends Seeder
         ];
 
         foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission]);
+            Permission::firstOrCreate([
+                'name' => $permission,
+                'guard_name' => 'web',
+            ]);
         }
 
         foreach ($roles as $roleName) {
-            $role = Role::firstOrCreate(['name' => $roleName]);
+            $role = Role::firstOrCreate([
+                'name' => $roleName,
+                'guard_name' => 'web',
+            ]);
 
             if ($roleName === 'admin') {
                 $role->syncPermissions($permissions);
+            }
+
+            if ($roleName === 'BPM') {
+                $role->givePermissionTo([
+                    'kegiatan.view',
+                    'kegiatan.create',
+                    'kegiatan.update',
+                    'kegiatan.delete',
+                ]);
             }
         }
     }
